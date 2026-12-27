@@ -136,7 +136,7 @@ for (const meta of MODS) {
         folium: 1,
         id: meta.id,
         name: meta.name,
-        version: '1.0.0',
+        version: meta.version ?? '1.0.0',
         author: 'SuperDeep Tribute',
         description: meta.description,
         client: 'client.mjs',
@@ -157,8 +157,9 @@ for (const meta of MODS) {
             }
         }
     }
-    const archive = zipDirectory(folder, path.join(OUT, 'zips', `${meta.id}-1.0.0.zip`));
-    console.log(`${meta.id}: ${archive.files} files, ${archive.size} bytes -> ${path.relative(ROOT, path.join(OUT, 'zips', `${meta.id}-1.0.0.zip`))}`);
+    const version = meta.version ?? '1.0.0';
+    const archive = zipDirectory(folder, path.join(OUT, 'zips', `${meta.id}-${version}.zip`));
+    console.log(`${meta.id}: ${archive.files} files, ${archive.size} bytes -> ${path.relative(ROOT, path.join(OUT, 'zips', `${meta.id}-${version}.zip`))}`);
 }
 
 write(path.join(OUT, 'MODS.json'), `${JSON.stringify(MODS.map(({ id, name, visualizerId, description, short }) => ({ id, name, visualizerId, description, short })), null, 2)}\n`);

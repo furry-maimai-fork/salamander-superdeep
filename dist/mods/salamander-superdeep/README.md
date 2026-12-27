@@ -4,7 +4,7 @@
 
 本社区模组把官方动态歌词接口接入 Folia：Rust/WASM 负责场景、投影与字形距离场，官方 WebGL 管线负责绘制，宿主 Folia 提供真实歌词、逐字时间、拆词和关键词范围。实现说明见下文，原引擎与资源的权利归 Huber_HaYu 及原项目权利人。
 
-只安装一个包：[salamander-superdeep-1.0.0.zip](dist/zips/salamander-superdeep-1.0.0.zip)。
+只安装一个包：[salamander-superdeep-1.1.0.zip](dist/zips/salamander-superdeep-1.1.0.zip)。
 
 视觉样式列表中只注册 **Salamander SuperDeep** 一个入口。进入这个模组的设置，在 **歌词样式** 下拉框里切换，不需要改 Folia 的歌词动画选择：
 
@@ -29,7 +29,7 @@
 ## 安装
 
 1. **设置 → 模组** 启用社区模组。
-2. 从 ZIP 安装 `salamander-superdeep-1.0.0.zip` 并启用。
+2. 从 ZIP 安装 `salamander-superdeep-1.1.0.zip` 并启用。
 3. 歌词动画选择 **Salamander SuperDeep**。
 4. 打开模组设置 → **SuperDeep → 歌词样式**，选择智能转场／城区／平面／空间幕布。
 

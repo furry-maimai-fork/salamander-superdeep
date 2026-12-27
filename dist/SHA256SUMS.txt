@@ -1,1 +1,1 @@
-05bda7b21b311b1258308b80b48fe7c2c043c1cb62882766427d262d00f45162  zips/salamander-superdeep-1.0.0.zip
+41c629bcd60288a575a47d030daf6982ed06cb9da0059fd16c36f7f540cd347d  zips/salamander-superdeep-1.1.0.zip

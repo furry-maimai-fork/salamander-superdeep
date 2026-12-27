@@ -42,7 +42,7 @@ for (const meta of MODS) {
     const label = meta.id;
     try {
         const folder = path.join(DIST, 'mods', meta.id);
-        const zip = path.join(DIST, 'zips', `${meta.id}-1.0.0.zip`);
+        const zip = path.join(DIST, 'zips', `${meta.id}-${meta.version ?? '1.0.0'}.zip`);
         check(fs.existsSync(folder) && fs.existsSync(zip), 'packaged folder or ZIP is missing');
         const files = walk(folder);
         const expectedFiles = meta.official
@@ -52,7 +52,7 @@ for (const meta of MODS) {
             check(files.includes(required), `package is missing ${required}`);
         }
         const manifest = JSON.parse(fs.readFileSync(path.join(folder, 'mod.json'), 'utf8'));
-        check(manifest.folium === 1 && manifest.id === meta.id && manifest.version === '1.0.0', 'manifest identity differs');
+        check(manifest.folium === 1 && manifest.id === meta.id && manifest.version === (meta.version ?? '1.0.0'), 'manifest identity differs');
         check(manifest.client === 'client.mjs' && manifest.preview === 'preview.jpg' && manifest.folia === '>=0.8.0', 'manifest entries differ');
         check(Array.isArray(manifest.permissions) === false, 'manifests do not need a permissions field');
         check(sumMap.get(`zips/${path.basename(zip)}`) === sha256(zip), 'SHA256SUMS does not match the ZIP');

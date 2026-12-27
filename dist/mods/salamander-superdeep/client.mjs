@@ -8,10 +8,15 @@ const DEFAULT_STYLE = 'smart';
 const VALID = new Set(STYLE_DEFINITIONS.map((style) => style.value));
 const STYLE_SETTING = {
     key: 'style', type: 'select', defaultValue: DEFAULT_STYLE,
-    label: { 'zh-CN': '歌词样式', en: 'Lyric style' },
-    description: { 'zh-CN': '在同一个 Salamander SuperDeep 入口里切换原生动态歌词样式。', en: 'Switch the native lyric look inside the single Salamander SuperDeep entry.' },
+    label: { 'zh-CN': '歌词样式', en: 'Lyric style', in: 'Gaya lirik', vi: 'Kiểu lời bài hát' },
+    description: {
+        'zh-CN': '在同一个 Salamander SuperDeep 入口里切换原生动态歌词样式。',
+        en: 'Switch the native lyric look inside the single Salamander SuperDeep entry.',
+        in: 'Beralih tampilan lirik native di dalam satu entri Salamander SuperDeep.',
+        vi: 'Chuyển kiểu lời bài hát gốc trong cùng một mục Salamander SuperDeep.',
+    },
     group: { 'zh-CN': 'SuperDeep', en: 'SuperDeep' },
-    options: STYLE_DEFINITIONS.map((style) => ({ value: style.value, label: { 'zh-CN': style.zh, en: style.en } })),
+    options: STYLE_DEFINITIONS.map((style) => ({ value: style.value, label: { ...style.label } })),
 };
 
 const selectedStyle = (ctx) => {
