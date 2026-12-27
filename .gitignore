@@ -1,0 +1,6 @@
+node_modules/
+.tmp*/
+*.log
+# Extracted third-party binaries are kept local for reverse-engineering notes only.
+vendor/salam-apk/*.so
+vendor/salam-apk/*strings.txt

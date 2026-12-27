@@ -1,0 +1,13 @@
+{
+  "name": "salamander-superdeep-mods",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Four independent Folia lyric-animation mods inspired by Salamander SuperDeep.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/build.mjs && node --test tests/*.test.mjs",
+    "previews": "node tools/build.mjs && node tools/render-previews.mjs && node tools/build.mjs",
+    "verify": "node tools/build.mjs && node tools/verify.mjs"
+  }
+}
