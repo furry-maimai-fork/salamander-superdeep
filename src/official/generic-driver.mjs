@@ -67,8 +67,16 @@ export const createGenericDriver = (app) => {
             return Array.from(new Uint32Array(app.memory.buffer, out, 9));
         },
         /** Rasterize real Unicode graphemes and let official Rust ls_sdf_build turn them into a texture. */
-        makeAtlasRgba(graphemes) {
+        async makeAtlasRgba(graphemes, fontSpec = {}) {
             const W = 2048, H = 4096, CELL = 104, COLS = Math.floor(W / CELL);
+            const weight = String(fontSpec.weight || 600);
+            const family = String(fontSpec.family || '"Microsoft YaHei", "Noto Sans SC", sans-serif');
+            const atlasFont = `${weight} 80px ${family}`;
+            // Folia custom fonts are registered in the document's font set. Make sure the face is
+            // actually loaded before Canvas rasterizes the SDF masks, otherwise it silently draws
+            // the fallback font into the native atlas.
+            try { if (document.fonts?.load) await document.fonts.load(atlasFont, graphemes.join('') || 'A'); } catch { /* use resolved stack */ }
+            try { await document.fonts?.ready; } catch { /* continue with loaded fonts */ }
             const bytes = W * H;
             const base = (app.memory.buffer.byteLength + 65535) & ~65535;
             app.memory.grow(Math.ceil(bytes / 65536) + 8);
@@ -79,7 +87,7 @@ export const createGenericDriver = (app) => {
             for (let slot = 0; slot < graphemes.length && slot < COLS * Math.floor(H / CELL); slot += 1) {
                 c2.clearRect(0, 0, CELL, CELL);
                 c2.fillStyle = '#fff';
-                c2.font = '600 80px "Microsoft YaHei", "Noto Sans SC", sans-serif';
+                c2.font = atlasFont;
                 c2.textAlign = 'center';
                 c2.textBaseline = 'alphabetic';
                 c2.fillText(graphemes[slot], CELL * 0.5, CELL * 0.5 + 80 * 0.36);

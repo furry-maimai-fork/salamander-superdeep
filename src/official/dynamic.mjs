@@ -546,6 +546,8 @@ export const mountNativeGenericLyrics = (folium, container, ctx, kind = 'city') 
         ? ctx.lines.map((line) => folium.lyrics.segmentWords(line))
         : null;
     const spec = prepareGenericLyrics(ctx.lines, ctx.song?.title ?? '', advance, theme.wordColors, hostRanges, hostSegments);
+    spec.fontFamily = family;
+    spec.fontWeight = weight;
     spec.kind = typeof kind === 'number' ? kind : (SCENES[kind] ?? 1);
     return mountOfficial(folium, container, ctx, { dynamic: true, dynamicSpec: spec, rawClock: true, showGlyphs: true });
 };

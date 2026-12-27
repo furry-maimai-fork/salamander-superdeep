@@ -234,7 +234,7 @@ async function createStage(canvas, onRainError, options = {}) {
         dynamic.build(spec);
         window.__dynamicProbe = dynamic;
         let generated;
-        try { generated = dynamic.makeAtlasRgba(spec.graphemes ?? ['我']); } catch (error) { window.__dynamicError = String(error.stack || error); throw error; }
+        try { generated = await dynamic.makeAtlasRgba(spec.graphemes ?? ['我'], { family: spec.fontFamily, weight: spec.fontWeight }); } catch (error) { window.__dynamicError = String(error.stack || error); throw error; }
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, atlas);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, generated.width, generated.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, generated.rgba);
