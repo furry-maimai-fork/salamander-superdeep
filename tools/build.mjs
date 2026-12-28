@@ -156,6 +156,14 @@ for (const meta of MODS) {
                 fs.copyFileSync(frame, path.join(folder, 'previews', `${style}.jpg`));
             }
         }
+        const authorization = path.join(ROOT, 'UPSTREAM-AUTHORIZATION.md');
+        const authorizationShot = path.join(ROOT, 'upstream-authorization-huberhayu.jpg');
+        if (fs.existsSync(authorization)) {
+            fs.copyFileSync(authorization, path.join(folder, 'UPSTREAM-AUTHORIZATION.md'));
+            if (fs.existsSync(authorizationShot)) {
+                fs.copyFileSync(authorizationShot, path.join(folder, 'upstream-authorization-huberhayu.jpg'));
+            }
+        }
     }
     const version = meta.version ?? '1.0.0';
     const archive = zipDirectory(folder, path.join(OUT, 'zips', `${meta.id}-${version}.zip`));

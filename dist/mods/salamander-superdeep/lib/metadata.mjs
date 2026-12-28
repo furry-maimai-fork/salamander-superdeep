@@ -9,7 +9,7 @@ export const STYLE_DEFINITIONS = [
 
 export const MODS = [
     {
-        id: 'salamander-superdeep', entry: 'superdeep', visualizerId: 'superdeep', order: 460, version: '1.1.0',
+        id: 'salamander-superdeep', entry: 'superdeep', visualizerId: 'superdeep', order: 460, version: '1.3.0',
         name: 'Salamander SuperDeep',
         title: { 'zh-CN': 'Salamander SuperDeep', en: 'Salamander SuperDeep' },
         description: 'SuperDeep mod 是来自 Huber_HaYu 开发的 SalamPlayer 中内置的沉浸渲染引擎，全框架利用Rust作为渲染核心，做到低功耗、高性能的沉浸歌词渲染。GitHub:https://github.com/HuberHaYu/Salamander-Music-官方网站: player.huberhayu.com',

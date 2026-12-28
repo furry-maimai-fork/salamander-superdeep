@@ -2,9 +2,9 @@
 
 > SuperDeep mod 是来自 Huber_HaYu 开发的 SalamPlayer 中内置的沉浸渲染引擎，全框架利用Rust作为渲染核心，做到低功耗、高性能的沉浸歌词渲染。GitHub:https://github.com/HuberHaYu/Salamander-Music-官方网站: player.huberhayu.com
 
-本社区模组把官方动态歌词接口接入 Folia：Rust/WASM 负责场景、投影与字形距离场，官方 WebGL 管线负责绘制，宿主 Folia 提供真实歌词、逐字时间、拆词和关键词范围。实现说明见下文，原引擎与资源的权利归 Huber_HaYu 及原项目权利人。
+本社区模组把官方动态歌词接口接入 Folia：Rust/WASM 负责场景、投影与字形距离场，官方 WebGL 管线负责绘制，宿主 Folia 提供真实歌词、逐字时间、拆词和关键词范围。原作者 Huber_HaYu 已书面授权本模组复制、修改并再分发用于 SuperDeep 的运行时 WASM、GLSL 和内嵌字形图集（公开源码仓库、发行包与模组展示），条件为署名并链接原项目；授权原文、范围、对应文件与截图见 [UPSTREAM-AUTHORIZATION.md](UPSTREAM-AUTHORIZATION.md)。该授权不覆盖无关资源，也不代表第三方权利许可。
 
-只安装一个包：[salamander-superdeep-1.1.0.zip](dist/zips/salamander-superdeep-1.1.0.zip)。
+只安装一个包：[salamander-superdeep-1.3.0.zip](dist/zips/salamander-superdeep-1.3.0.zip)。
 
 视觉样式列表中只注册 **Salamander SuperDeep** 一个入口。进入这个模组的设置，在 **歌词样式** 下拉框里切换，不需要改 Folia 的歌词动画选择：
 
